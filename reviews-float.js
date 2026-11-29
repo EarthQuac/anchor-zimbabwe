@@ -4,6 +4,11 @@
 
   const title = shortcut.querySelector("strong");
   const subtitle = shortcut.querySelector("em");
+  const defaultState = {
+    title: title.textContent,
+    subtitle: subtitle.textContent,
+    label: "Read client reviews"
+  };
   const endpoint = "https://hlzsyijfgvqrmnkvuljp.supabase.co/functions/v1/reviews";
   const apiKey = "sb_publishable_ZfNUy_TJwGbnQXdVdBQA7w_LS2cGROa";
 
@@ -12,7 +17,7 @@
   window.addEventListener("scroll", updateVisibility, { passive: true });
 
   const excerpt = value => {
-    const clean = String(value || "").replace(/\s+/g, " ").trim();
+    const clean = String(value || "").replace(/\\s+/g, " ").trim();
     if (clean.length <= 88) return clean;
     const short = clean.slice(0, 88);
     const boundary = Math.max(short.lastIndexOf(". "), short.lastIndexOf("! "), short.lastIndexOf("? "), short.lastIndexOf(" "));
@@ -25,34 +30,37 @@
       return response.json();
     })
     .then(({ reviews = [] }) => {
-      if (!reviews.length) return;
       const items = reviews
         .filter(review => review.display_name && review.review_text)
-        .map(review => ({ name: review.display_name, quote: excerpt(review.review_text) }));
+        .map(review => ({
+          title: review.display_name,
+          subtitle: "“" + excerpt(review.review_text) + "”",
+          label: "Read " + review.display_name + "'s client review"
+        }));
+
       if (!items.length) return;
 
+      // Always return to the original shortcut state between review previews,
+      // even when there is only one published review.
+      const states = [defaultState, ...items];
       let index = 0;
-      const showReview = () => {
-        const item = items[index];
+
+      const showNext = () => {
+        index = (index + 1) % states.length;
+        const state = states[index];
         shortcut.classList.add("is-changing");
         window.setTimeout(() => {
-          title.textContent = item.name;
-          subtitle.textContent = "“" + item.quote + "”";
-          shortcut.setAttribute("aria-label", "Read " + item.name + "'s client review");
+          title.textContent = state.title;
+          subtitle.textContent = state.subtitle;
+          shortcut.setAttribute("aria-label", state.label);
           shortcut.classList.remove("is-changing");
         }, 180);
-        index = (index + 1) % items.length;
       };
 
-      if (items.length === 1) {
-        title.textContent = items[0].name;
-        subtitle.textContent = "“" + items[0].quote + "”";
-        shortcut.setAttribute("aria-label", "Read " + items[0].name + "'s client review");
-        return;
-      }
-
-      window.setTimeout(showReview, 2600);
-      window.setInterval(showReview, 6800);
+      window.setTimeout(() => {
+        showNext();
+        window.setInterval(showNext, 5200);
+      }, 2600);
     })
     .catch(() => {});
 })();
