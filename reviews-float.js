@@ -11,6 +11,13 @@
     shortcut.setAttribute("aria-label", "Read client reviews");
   }
 
+  const updateVisibility = () => shortcut.classList.toggle("show", window.scrollY > 260);
+  updateVisibility();
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+
+  // Keep the mobile shortcut static: icon + Reviews, with no review previews.
+  if (mobileView.matches) return;
+
   const defaultState = {
     title: title.textContent,
     subtitle: subtitle.textContent,
@@ -18,10 +25,6 @@
   };
   const endpoint = "https://hlzsyijfgvqrmnkvuljp.supabase.co/functions/v1/reviews";
   const apiKey = "sb_publishable_ZfNUy_TJwGbnQXdVdBQA7w_LS2cGROa";
-
-  const updateVisibility = () => shortcut.classList.toggle("show", window.scrollY > 260);
-  updateVisibility();
-  window.addEventListener("scroll", updateVisibility, { passive: true });
 
   const excerpt = value => {
     const clean = String(value || "").replace(/\\s+/g, " ").trim();
