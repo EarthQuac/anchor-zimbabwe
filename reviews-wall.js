@@ -146,8 +146,8 @@
         identity.append(make("span","floating-review-name",review.display_name||"Anchor client"));
         if(review.role) identity.append(make("span","floating-review-role",review.role));
         if(review.business_website) {
-          const site=make("a","floating-review-website","Visit website");
-          try { const parsed=new URL(review.business_website); if(parsed.protocol==="https:") { site.href=parsed.href; site.target="_blank"; site.rel="noopener noreferrer"; identity.append(site); } } catch {}
+          const site=make("a","floating-review-website");
+          try { const parsed=new URL(review.business_website); if(parsed.protocol==="https:") { site.href=parsed.href; site.textContent=parsed.hostname.replace(/^www\\./i,""); site.target="_blank"; site.rel="noopener noreferrer"; identity.append(site); } } catch {}
         }
         const date=make("time","floating-review-date");
         if(review.created_at){date.dateTime=review.created_at;date.textContent=new Date(review.created_at).toLocaleDateString(undefined,{year:"numeric",month:"short"});}
