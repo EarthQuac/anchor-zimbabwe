@@ -7,7 +7,7 @@ const text = document.getElementById("review-text");
 const count = document.getElementById("review-count");
 const submit = document.getElementById("review-submit");
 
-// Rotate through familiar business website examples without changing the entered value.
+// Smoothly rotate familiar business website examples without changing user input.
 const businessWebsiteInput = document.getElementById("review-business-website");
 if (businessWebsiteInput) {
   const websiteExamples = [
@@ -19,12 +19,38 @@ if (businessWebsiteInput) {
     "yourbusiness.co",
     "yourbusiness.org.zw"
   ];
+  const example = document.createElement("span");
+  example.className = "review-url-placeholder";
+  example.setAttribute("aria-hidden", "true");
+  example.textContent = websiteExamples[0];
+  businessWebsiteInput.placeholder = "";
+  businessWebsiteInput.parentElement.appendChild(example);
+
   let websiteExampleIndex = 0;
-  window.setInterval(() => {
-    if (document.activeElement === businessWebsiteInput || businessWebsiteInput.value.trim()) return;
-    websiteExampleIndex = (websiteExampleIndex + 1) % websiteExamples.length;
-    businessWebsiteInput.placeholder = websiteExamples[websiteExampleIndex];
-  }, 2400);
+  let rotationTimer;
+  const stopRotation = () => window.clearInterval(rotationTimer);
+  const startRotation = () => {
+    stopRotation();
+    if (businessWebsiteInput.value.trim()) return;
+    rotationTimer = window.setInterval(() => {
+      if (document.activeElement === businessWebsiteInput || businessWebsiteInput.value.trim()) return;
+      example.classList.add("is-changing");
+      window.setTimeout(() => {
+        websiteExampleIndex = (websiteExampleIndex + 1) % websiteExamples.length;
+        example.textContent = websiteExamples[websiteExampleIndex];
+        example.classList.remove("is-changing");
+      }, 220);
+    }, 2800);
+  };
+
+  businessWebsiteInput.addEventListener("focus", stopRotation);
+  businessWebsiteInput.addEventListener("blur", startRotation);
+  businessWebsiteInput.addEventListener("input", () => {
+    example.hidden = Boolean(businessWebsiteInput.value.trim());
+    if (businessWebsiteInput.value.trim()) stopRotation();
+    else if (document.activeElement !== businessWebsiteInput) startRotation();
+  });
+  startRotation();
 }
 
 const ratingInputs = document.querySelectorAll('.rating-options input[name="rating"]');
