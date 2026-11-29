@@ -506,3 +506,11 @@
   .reviews-float-mark{flex-basis:34px;height:34px;width:34px}
   #back-to-top{bottom:82px;right:16px}
 }
+
+
+/* Rotating client quote in the floating reviews shortcut */
+.reviews-float-link>span:last-child{min-width:0;max-width:min(260px,58vw)}
+.reviews-float-link strong,.reviews-float-link em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .18s ease,transform .18s ease}
+.reviews-float-link em{max-width:100%}
+.reviews-float-link.is-changing strong,.reviews-float-link.is-changing em{opacity:0;transform:translateY(4px)}
+@media(prefers-reduced-motion:reduce){.reviews-float-link strong,.reviews-float-link em{transition:none}}
