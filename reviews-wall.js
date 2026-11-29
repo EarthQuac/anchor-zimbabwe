@@ -19,6 +19,7 @@
   const saveTokens = tokens => localStorage.setItem(TOKEN_KEY, JSON.stringify(tokens));
   const relativeTime = value => {
     const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000));
+    if (seconds < 60) return "just now";
     const units = [["year",31536000],["month",2592000],["week",604800],["day",86400],["hour",3600],["minute",60]];
     const [unit,size] = units.find(([,size]) => seconds >= size) || ["minute",60];
     return new Intl.RelativeTimeFormat(undefined,{numeric:"always"}).format(-Math.floor(seconds/size),unit);
@@ -105,7 +106,7 @@
         card.append(top,make("div","floating-review-quote","“"),make("p","floating-review-text",review.review_text||""));
         if(review.edited_at){
           const edited=make("p","floating-review-edited",`Edited ${relativeTime(review.edited_at)}`);
-          const time=make("time"); time.dateTime=review.edited_at; edited.append(time); card.append(edited);
+          card.append(edited);
         }
         const token=tokens[review.id];
         if(token){
