@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1b35">
   <title>Customer Reviews | Anchor Zimbabwe</title>
-  <meta name="description" content="Read customer feedback and share your experience working with Anchor Zimbabwe.">
+  <meta name="description" content="Read real customer experiences and share your feedback about working with Anchor Zimbabwe.">
   <link rel="canonical" href="https://zw.anchorstuds.com/reviews.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
@@ -18,11 +18,24 @@
 </nav></header>
 <main>
   <section class="reviews-hero">
-    <p class="section-label">CUSTOMER EXPERIENCES</p>
-    <h1>Real experiences.<br><span>Honest feedback.</span></h1>
-    <p>Have you worked with Anchor? Share your experience and help others understand what it's like to work with us.</p>
+    <p class="section-label">THE ANCHOR EXPERIENCE</p>
+    <h1>Good work leaves<br><span>a lasting impression.</span></h1>
+    <p>Explore experiences shared by people who have worked with Anchor. If we've worked together, we'd love to hear yours too.</p>
+    <a class="reviews-hero-cta" href="#leave-review">Share your experience <span aria-hidden="true">↗</span></a>
   </section>
-  <section class="reviews-layout">
+
+  <section class="review-wall-section" aria-labelledby="review-wall-title">
+    <div class="review-wall-heading">
+      <div><p class="section-label">FROM OUR CLIENTS</p><h2 id="review-wall-title">A wall of experiences.</h2></div>
+      <div class="review-wall-summary" id="review-wall-summary" aria-live="polite">Loading published reviews…</div>
+    </div>
+    <div id="review-wall" class="review-wall" aria-live="polite">
+      <div class="review-wall-loading"><span></span><span></span><span></span><p>Gathering client experiences…</p></div>
+    </div>
+    <p class="review-moderation-note">Every review is checked before it appears here.</p>
+  </section>
+
+  <section class="reviews-layout" id="leave-review">
     <div class="review-form-panel">
       <p class="section-label">YOUR EXPERIENCE</p>
       <h2>Leave a review</h2>
@@ -76,5 +89,6 @@
   </section>
 </main>
 <footer class="footer"><div class="footer-bottom"><p>© 2026 Anchor. All rights reserved.</p><p>Designed and built with care by Anchor.</p></div></footer>
+<script src="/reviews-wall.js" defer></script>
 <script src="/reviews.js" defer></script>
 </body></html>
