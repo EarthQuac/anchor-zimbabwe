@@ -592,3 +592,17 @@
     right: 16px;
   }
 }
+
+
+/* Hide desktop overflow navigation on mobile; the mobile menu remains the sole navigation control. */
+@media (max-width: 640px) {
+  .site-nav .nav-more {
+    display: none !important;
+    pointer-events: none !important;
+  }
+  .site-nav .nav-more > summary,
+  .site-nav .nav-more-menu {
+    display: none !important;
+    pointer-events: none !important;
+  }
+}
