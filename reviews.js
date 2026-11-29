@@ -7,6 +7,18 @@ const text = document.getElementById("review-text");
 const count = document.getElementById("review-count");
 const submit = document.getElementById("review-submit");
 
+const ratingInputs = document.querySelectorAll('.rating-options input[name="rating"]');
+function updateRatingStars() {
+  const selectedRating = Number(document.querySelector('.rating-options input[name="rating"]:checked')?.value || 0);
+  ratingInputs.forEach(input => {
+    const label = input.closest("label");
+    label.classList.toggle("is-active", Number(input.value) <= selectedRating);
+    label.setAttribute("aria-checked", String(input.checked));
+  });
+}
+ratingInputs.forEach(input => input.addEventListener("change", updateRatingStars));
+updateRatingStars();
+
 if (form && status && text && count && submit) {
   text.addEventListener("input", () => {
     count.textContent = `${text.value.length} / 1,200`;
@@ -42,13 +54,11 @@ if (form && status && text && count && submit) {
       });
 
       const result = await response.json();
-      if (!response.ok) {
-        throw new Error(result.error || "Unable to submit review.");
-      }
-
+      if (!response.ok) throw new Error(result.error || "Unable to submit review.");
       status.textContent = result.message || "Thanks for your review!";
       form.reset();
       count.textContent = "0 / 1,200";
+      updateRatingStars();
     } catch (error) {
       status.className = "review-status is-error";
       status.textContent = error.message || "Something went wrong. Please try again.";
