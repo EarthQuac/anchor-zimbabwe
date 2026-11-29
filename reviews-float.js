@@ -31,8 +31,6 @@
     return short.slice(0, boundary > 48 ? boundary : 85).replace(/[.,;:!?-]+$/, "") + "…";
   };
 
-  if (mobileView.matches) return;
-
   fetch(endpoint, { headers: { Accept: "application/json", apikey: apiKey } })
     .then(response => {
       if (!response.ok) throw new Error("Reviews unavailable");
@@ -42,9 +40,9 @@
       const items = reviews
         .filter(review => review.display_name && review.review_text)
         .map(review => ({
-          title: review.display_name,
-          subtitle: "“" + excerpt(review.review_text) + "”",
-          label: "Read " + review.display_name + "'s client review"
+          title: mobileView.matches ? "“" + excerpt(review.review_text) + "”" : review.display_name,
+          subtitle: mobileView.matches ? "" : "“" + excerpt(review.review_text) + "”",
+          label: "Read client review"
         }));
 
       if (!items.length) return;
