@@ -46,6 +46,20 @@
         </div>
         <label for="review-name">Your name</label>
         <input id="review-name" name="displayName" maxlength="40" minlength="2" placeholder="Enter your display name" required>
+        <label for="review-role">Your role</label>
+        <select id="review-role" name="role" required>
+          <option value="" selected disabled>Select your role</option>
+          <option value="Founder">Founder</option>
+          <option value="Co-founder">Co-founder</option>
+          <option value="CEO / Director">CEO / Director</option>
+          <option value="Manager">Manager</option>
+          <option value="Accountant">Accountant</option>
+          <option value="Employee">Employee</option>
+          <option value="Other">Other</option>
+        </select>
+        <label for="review-business-website">Your business website</label>
+        <div class="review-url-field"><span aria-hidden="true">https://</span><input id="review-business-website" name="businessWebsite" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.zw" required></div>
+        <p class="review-field-hint">Enter your website address without the https:// part.</p>
         <fieldset class="avatar-field">
           <legend>Choose a profile icon</legend>
           <div class="avatar-options" role="radiogroup" aria-label="Profile icon">
@@ -88,6 +102,15 @@
   </section>
 </main>
 <footer class="footer"><div class="footer-bottom"><p>© 2026 Anchor. All rights reserved.</p><p>Designed and built with care by Anchor.</p></div></footer>
+<dialog class="anchor-confirm-dialog" id="review-delete-dialog" aria-labelledby="review-delete-title">
+  <div class="anchor-confirm-mark" aria-hidden="true">!</div>
+  <h2 id="review-delete-title">Delete your review?</h2>
+  <p>This will remove your review from the public page. This action cannot be undone.</p>
+  <div class="anchor-confirm-actions">
+    <button type="button" class="anchor-confirm-cancel" id="review-delete-cancel">Keep review</button>
+    <button type="button" class="anchor-confirm-delete" id="review-delete-confirm">Delete review</button>
+  </div>
+</dialog>
 <script src="/reviews-wall.js" defer></script>
 <script src="/reviews.js" defer></script>
 </body></html>
