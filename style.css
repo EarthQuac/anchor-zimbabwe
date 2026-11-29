@@ -479,3 +479,16 @@
 
 /* Long legal documents should remain visible even when the shared reveal observer is active. */
 .legal-page.section-reveal{opacity:1;transform:none;}
+
+
+/* Compact primary navigation with a dedicated overflow menu */
+.nav-more{flex:0 0 auto;position:relative}
+.nav-more>summary{align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;display:flex;font-size:1.05rem;font-weight:800;height:40px;justify-content:center;letter-spacing:.12em;list-style:none;width:44px}
+.nav-more>summary::-webkit-details-marker{display:none}
+.nav-more>summary:hover,.nav-more[open]>summary{background:var(--sky);border-color:#b9cbf1}
+.nav-more-menu{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 18px 42px rgba(21,49,99,.15);display:grid;gap:2px;list-style:none;min-width:230px;padding:8px;position:absolute;right:0;top:calc(100% + 10px);z-index:30}
+.nav-more-menu a{border-radius:7px;color:#34435d;display:block;font-size:.76rem;font-weight:700;letter-spacing:.035em;padding:11px 12px;text-decoration:none}
+.nav-more-menu a:hover{background:#f1f5ff;color:var(--blue)}
+@media(max-width:1060px){
+  .nav-more-menu{max-height:min(65vh,420px);overflow-y:auto}
+}
