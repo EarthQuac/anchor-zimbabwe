@@ -68,6 +68,6 @@
       }));
     })
     .catch(() => {
-      root.innerHTML = '<p class="reviews-empty">Customer reviews are temporarily unavailable.</p>';
+      root.innerHTML = '<p class="reviews-empty">Client reviews are temporarily unavailable.</p>';
     });
 })();
