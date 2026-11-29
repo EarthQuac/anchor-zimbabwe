@@ -180,3 +180,74 @@
   white-space: pre-wrap;
   text-overflow: ellipsis;
 }
+
+
+/* Review card hierarchy: rating and quote first, reviewer details anchored below */
+.floating-review-card {
+  height: auto;
+  min-height: 265px;
+  overflow: visible;
+  padding: 24px;
+}
+.floating-review-rating {
+  align-items: center;
+  display: flex;
+  margin-bottom: 12px;
+}
+.floating-review-rating .floating-review-stars {
+  background: #fff8e8;
+  border: 1px solid #f5e5bd;
+  border-radius: 999px;
+  color: #d99b22;
+  display: inline-flex;
+  font-size: .9rem;
+  letter-spacing: 2px;
+  line-height: 1;
+  margin: 0;
+  padding: 7px 10px;
+}
+.floating-review-quote {
+  color: #d8e5fb;
+  font-family: Georgia, serif;
+  font-size: 3.4rem;
+  line-height: .65;
+  margin: 10px 0 8px;
+}
+.floating-review-text {
+  color: #35445d;
+  display: block;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  text-overflow: clip;
+}
+.floating-review-footer {
+  align-items: center;
+  border-top: 1px solid #edf0f5;
+  display: flex;
+  gap: 11px;
+  margin-top: auto;
+  padding-top: 17px;
+}
+.floating-review-footer .floating-review-identity {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.floating-review-edited {
+  margin: 12px 0 0;
+}
+.floating-review-card .review-manage-actions {
+  margin-top: 14px;
+}
+@media (max-width: 600px) {
+  .floating-review-card {
+    height: auto;
+    min-height: 230px;
+    padding: 21px;
+  }
+}
