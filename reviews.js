@@ -34,6 +34,8 @@ if (form && status && text && count && submit) {
       avatar: data.get("avatar"),
       rating: Number(data.get("rating")),
       review: data.get("review"),
+      role: data.get("role"),
+      businessWebsite: (data.get("businessWebsite") || "").trim().replace(/^https?:\/\//i, ""),
       website: data.get("website") || ""
     };
 
