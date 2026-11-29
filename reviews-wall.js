@@ -29,10 +29,10 @@
       if (!reviews.length) {
         wall.replaceChildren();
         const empty = make("div", "review-wall-empty");
-        empty.append(make("strong", "", "The wall is waiting for its first story."));
-        empty.append(make("span", "", "If you've worked with Anchor, you can be the first to share your experience."));
+        empty.append(make("strong", "", "No reviews have been published yet."));
+        empty.append(make("span", "", "If you've worked with Anchor, we'd love you to leave the first review."));
         wall.append(empty);
-        if (summary) summary.textContent = "Be the first to share your experience";
+        if (summary) summary.textContent = "No published reviews yet";
         return;
       }
 
