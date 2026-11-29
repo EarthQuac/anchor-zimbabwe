@@ -96,3 +96,30 @@
 }
 .review-inline-editor textarea { min-height: 120px; resize: vertical; }
 .review-inline-status { margin: 0; color: #526174; font-size: .86rem; }
+
+
+/* Reviews in a normal row-by-row grid: 1, 2, 3, then the next row */
+.review-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+  column-count: initial;
+}
+.floating-review-card {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  break-inside: auto;
+}
+@media (max-width: 900px) {
+  .review-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .review-wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
