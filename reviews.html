@@ -28,6 +28,10 @@
       <h2>Leave a review</h2>
       <p class="review-form-intro">Tell us what went well, what we helped you with, or what the experience was like.</p>
       <form id="review-form">
+        <div class="review-honeypot" aria-hidden="true">
+          <label for="review-website">Leave this field empty</label>
+          <input id="review-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <label for="review-name">Display name</label>
         <input id="review-name" name="displayName" maxlength="40" minlength="2" placeholder="How should we identify you?" required>
         <fieldset class="avatar-field">
