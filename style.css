@@ -517,3 +517,29 @@
 
 .reviews-float-link>span:last-child{max-width:min(270px,58vw)}
 .reviews-float-link em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:clip;white-space:normal;line-height:1.35}
+
+
+/* Keep the rotating review shortcut at its original compact size */
+.reviews-float-link {
+  width: 190px;
+  max-width: calc(100vw - 32px);
+}
+.reviews-float-link > span:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+.reviews-float-link strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reviews-float-link em {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
