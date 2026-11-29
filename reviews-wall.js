@@ -17,6 +17,26 @@
     try { return JSON.parse(localStorage.getItem(TOKEN_KEY) || "{}"); } catch { return {}; }
   };
   const saveTokens = tokens => localStorage.setItem(TOKEN_KEY, JSON.stringify(tokens));
+  const deleteDialog = document.getElementById("review-delete-dialog");
+  const deleteConfirm = document.getElementById("review-delete-confirm");
+  const deleteCancel = document.getElementById("review-delete-cancel");
+  let resolveDelete = null;
+  const askDelete = () => new Promise(resolve => {
+    if (!deleteDialog || !deleteConfirm || !deleteCancel) { resolve(false); return; }
+    resolveDelete = resolve;
+    deleteDialog.showModal();
+  });
+  const finishDelete = value => {
+    if (deleteDialog?.open) deleteDialog.close();
+    if (resolveDelete) resolveDelete(value);
+    resolveDelete = null;
+  };
+  deleteConfirm?.addEventListener("click", () => finishDelete(true));
+  deleteCancel?.addEventListener("click", () => finishDelete(false));
+  deleteDialog?.addEventListener("click", event => {
+    if (event.target === deleteDialog) finishDelete(false);
+  });
+  deleteDialog?.addEventListener("cancel", event => { event.preventDefault(); finishDelete(false); });
   const relativeTime = value => {
     const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000));
     if (seconds < 60) return "just now";
@@ -51,6 +71,16 @@
     name.maxLength = 40;
     name.required = true;
     name.setAttribute("aria-label","Your name");
+    const role = make("select");
+    role.setAttribute("aria-label","Your role");
+    ["Founder","Co-founder","CEO / Director","Manager","Accountant","Employee","Other"].forEach(value => {
+      const option=make("option","",value); option.value=value; option.selected=(review.role||"")===value; role.append(option);
+    });
+    const website = make("input");
+    website.type="text";
+    website.value=(review.business_website||"").replace(/^https:\/\//i,"");
+    website.required=true;
+    website.setAttribute("aria-label","Your business website");
     const rating = make("select");
     rating.setAttribute("aria-label","Your rating");
     for (let n=1;n<=5;n++) {
@@ -71,14 +101,14 @@
       if(!editor.reportValidity()) return;
       save.disabled=true; save.textContent="Saving…"; status.textContent="";
       try {
-        const result=await request("PATCH",{id:review.id,managementToken:token,displayName:name.value,avatar:review.avatar,rating:Number(rating.value),review:text.value});
+        const result=await request("PATCH",{id:review.id,managementToken:token,displayName:name.value,role:role.value,businessWebsite:website.value.replace(/^https?:\/\//i,""),avatar:review.avatar,rating:Number(rating.value),review:text.value});
         status.textContent=result.message;
         save.textContent="Submitted";
         setTimeout(()=>window.location.reload(),1200);
       } catch(error) { status.textContent=error.message; save.disabled=false; save.textContent="Save changes"; }
     });
     buttons.append(save,cancel);
-    editor.append(name,rating,text,buttons,status);
+    editor.append(name,role,website,rating,text,buttons,status);
     actions.replaceWith(editor);
   }
 
@@ -114,6 +144,11 @@
         avatar.setAttribute("aria-hidden","true");
         const identity=make("div","floating-review-identity");
         identity.append(make("span","floating-review-name",review.display_name||"Anchor client"));
+        if(review.role) identity.append(make("span","floating-review-role",review.role));
+        if(review.business_website) {
+          const site=make("a","floating-review-website","Visit website");
+          try { const parsed=new URL(review.business_website); if(parsed.protocol==="https:") { site.href=parsed.href; site.target="_blank"; site.rel="noopener noreferrer"; identity.append(site); } } catch {}
+        }
         const date=make("time","floating-review-date");
         if(review.created_at){date.dateTime=review.created_at;date.textContent=new Date(review.created_at).toLocaleDateString(undefined,{year:"numeric",month:"short"});}
         identity.append(date);
@@ -133,10 +168,10 @@
           const remove=make("button","review-manage-button is-danger","Delete"); remove.type="button";
           edit.addEventListener("click",()=>renderEditor(card,review,token,actions));
           remove.addEventListener("click",async()=>{
-            if(!window.confirm("Remove your review from the published reviews?")) return;
+            if(!(await askDelete())) return;
             remove.disabled=true; remove.textContent="Deleting…";
             try { await request("DELETE",{id:review.id,managementToken:token}); delete tokens[review.id]; saveTokens(tokens); publishedReviews = publishedReviews.filter(item => item.id !== review.id); card.remove(); updateSummary(); }
-            catch(error){window.alert(error.message);remove.disabled=false;remove.textContent="Delete";}
+            catch(error){const message=make("p","review-inline-status",error.message);actions.after(message);remove.disabled=false;remove.textContent="Delete";}
           });
           actions.append(edit,remove); card.append(actions);
         }
