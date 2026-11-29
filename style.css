@@ -514,3 +514,6 @@
 .reviews-float-link em{max-width:100%}
 .reviews-float-link.is-changing strong,.reviews-float-link.is-changing em{opacity:0;transform:translateY(4px)}
 @media(prefers-reduced-motion:reduce){.reviews-float-link strong,.reviews-float-link em{transition:none}}
+
+.reviews-float-link>span:last-child{max-width:min(270px,58vw)}
+.reviews-float-link em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:clip;white-space:normal;line-height:1.35}
