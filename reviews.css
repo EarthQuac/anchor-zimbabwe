@@ -163,3 +163,20 @@
     min-height: 330px;
   }
 }
+
+
+/* Keep review text compact while preserving the reviewer's name styling */
+.floating-review-name {
+  font-size: .9rem;
+  font-weight: 800;
+}
+.floating-review-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  text-overflow: ellipsis;
+}
