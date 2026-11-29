@@ -99,7 +99,17 @@
       const tokens=getTokens();
       const cards=reviews.map(review=>{
         const card=make("article","floating-review-card");
-        const top=make("div","floating-review-top");
+        const score=Math.max(0,Math.min(5,Number(review.rating)||0));
+        const stars=make("div","floating-review-rating");
+        const starDisplay=make("span","floating-review-stars","★".repeat(score)+"☆".repeat(5-score));
+        starDisplay.setAttribute("aria-label",`${score} out of 5 stars`);
+        stars.append(starDisplay);
+
+        const quote=make("div","floating-review-quote","“");
+        quote.setAttribute("aria-hidden","true");
+        const reviewText=make("p","floating-review-text",review.review_text||"");
+
+        const footer=make("div","floating-review-footer");
         const avatar=make("span","floating-review-avatar",icons[review.avatar]||"⚓");
         avatar.setAttribute("aria-hidden","true");
         const identity=make("div","floating-review-identity");
@@ -107,15 +117,15 @@
         const date=make("time","floating-review-date");
         if(review.created_at){date.dateTime=review.created_at;date.textContent=new Date(review.created_at).toLocaleDateString(undefined,{year:"numeric",month:"short"});}
         identity.append(date);
-        const score=Math.max(0,Math.min(5,Number(review.rating)||0));
-        const stars=make("span","floating-review-stars","★".repeat(score)+"☆".repeat(5-score));
-        stars.setAttribute("aria-label",`${review.rating} out of 5 stars`);
-        top.append(avatar,identity,stars);
-        card.append(top,make("div","floating-review-quote","“"),make("p","floating-review-text",review.review_text||""));
+        footer.append(avatar,identity);
+
+        card.append(stars,quote,reviewText);
         if(review.edited_at){
           const edited=make("p","floating-review-edited",`Edited ${relativeTime(review.edited_at)}`);
           card.append(edited);
         }
+        card.append(footer);
+
         const token=tokens[review.id];
         if(token){
           const actions=make("div","review-manage-actions");
