@@ -359,3 +359,28 @@
   background: #fff;
   color: #0d1b35;
 }
+
+
+/* Smoothly animated business website examples */
+.review-url-field { position: relative; }
+.review-url-placeholder {
+  color: #8a97aa;
+  font: inherit;
+  left: 86px;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: opacity .22s ease, transform .22s ease;
+  white-space: nowrap;
+}
+.review-url-placeholder.is-changing {
+  opacity: 0;
+  transform: translateY(calc(-50% - 7px));
+}
+.review-url-placeholder[hidden] { display: none; }
+.review-url-field input { position: relative; z-index: 1; }
+.review-url-field input:focus { background: transparent!important; }
+@media (prefers-reduced-motion: reduce) {
+  .review-url-placeholder { transition: none; }
+}
