@@ -251,3 +251,76 @@
     padding: 21px;
   }
 }
+
+
+/* Business credibility details and compact Anchor delete confirmation */
+.review-form-panel select {
+  width:100%;
+  border:1px solid #d5deee;
+  border-radius:9px;
+  padding:13px 14px;
+  background:#fbfcff;
+  color:#0d1b35;
+  font:inherit;
+}
+.review-url-field {
+  align-items:center;
+  background:#fbfcff;
+  border:1px solid #d5deee;
+  border-radius:9px;
+  display:flex;
+  overflow:hidden;
+}
+.review-url-field>span {
+  align-items:center;
+  align-self:stretch;
+  background:#f0f4fb;
+  border-right:1px solid #d5deee;
+  color:#64748b;
+  display:flex;
+  font-size:.9rem;
+  padding:0 12px;
+}
+.review-url-field input {
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  min-width:0;
+  outline-offset:-2px;
+}
+.review-field-hint { color:#71809a;font-size:.78rem;margin:-5px 0 3px; }
+.review-form-panel input:focus,.review-form-panel select:focus,.review-form-panel textarea:focus {
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,.1);
+  outline:none;
+}
+.floating-review-role { color:#64748b;font-size:.78rem; }
+.floating-review-website { color:#2563eb;font-size:.78rem;font-weight:700;text-decoration:none;width:max-content; }
+.floating-review-website:hover { text-decoration:underline; }
+.anchor-confirm-dialog {
+  border:1px solid #e1e8f2;
+  border-radius:16px;
+  box-shadow:0 24px 70px rgba(13,27,53,.24);
+  color:#0d1b35;
+  max-width: min(360px, calc(100vw - 36px));
+  padding:23px;
+  width:100%;
+}
+.anchor-confirm-dialog::backdrop { background:rgba(8,20,40,.48);backdrop-filter:blur(3px); }
+.anchor-confirm-mark {
+  align-items:center;background:#fff1f0;border-radius:11px;color:#b42318;
+  display:flex;font-size:1.1rem;font-weight:800;height:36px;justify-content:center;width:36px;
+}
+.anchor-confirm-dialog h2 { font-family:Manrope,sans-serif;font-size:1.15rem;letter-spacing:-.03em;margin:15px 0 7px; }
+.anchor-confirm-dialog p { color:#64748b;font-size:.88rem;line-height:1.55;margin:0; }
+.anchor-confirm-actions { display:flex;gap:9px;justify-content:flex-end;margin-top:20px; }
+.anchor-confirm-actions button {
+  border-radius:8px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:700;padding:9px 12px;
+}
+.anchor-confirm-cancel { background:#f3f6fb;border:1px solid #dfe6f0;color:#334155; }
+.anchor-confirm-delete { background:#b42318;border:1px solid #b42318;color:#fff; }
+.anchor-confirm-delete:hover { background:#951b13; }
+@media(max-width:420px) {
+  .anchor-confirm-dialog { padding:20px; }
+  .anchor-confirm-actions button { flex:1; }
+}
