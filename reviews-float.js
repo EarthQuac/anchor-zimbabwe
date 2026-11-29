@@ -4,6 +4,13 @@
 
   const title = shortcut.querySelector("strong");
   const subtitle = shortcut.querySelector("em");
+  const mobileView = window.matchMedia("(max-width: 640px)");
+  if (mobileView.matches) {
+    title.textContent = "Reviews";
+    subtitle.textContent = "";
+    shortcut.setAttribute("aria-label", "Read client reviews");
+  }
+
   const defaultState = {
     title: title.textContent,
     subtitle: subtitle.textContent,
@@ -23,6 +30,8 @@
     const boundary = Math.max(short.lastIndexOf(". "), short.lastIndexOf("! "), short.lastIndexOf("? "), short.lastIndexOf(" "));
     return short.slice(0, boundary > 48 ? boundary : 85).replace(/[.,;:!?-]+$/, "") + "…";
   };
+
+  if (mobileView.matches) return;
 
   fetch(endpoint, { headers: { Accept: "application/json", apikey: apiKey } })
     .then(response => {
