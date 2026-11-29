@@ -55,7 +55,10 @@ if (form && status && text && count && submit) {
 
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Unable to submit review.");
-      status.textContent = result.message || "Thanks for your review!";
+      if (result.reviewId && result.managementToken && window.AnchorReviewManagement) {
+        window.AnchorReviewManagement.remember(result.reviewId, result.managementToken);
+      }
+      status.textContent = result.message || "Thanks for your review! Keep this browser to manage your review later.";
       form.reset();
       count.textContent = "0 / 1,200";
       updateRatingStars();
