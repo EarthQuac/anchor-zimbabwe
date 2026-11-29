@@ -24,6 +24,15 @@
     const [unit,size] = units.find(([,size]) => seconds >= size) || ["minute",60];
     return new Intl.RelativeTimeFormat(undefined,{numeric:"always"}).format(-Math.floor(seconds/size),unit);
   };
+  let publishedReviews = [];
+  const updateSummary = () => {
+    if (!summary) return;
+    const total = publishedReviews.length;
+    if (!total) { summary.textContent = "No published reviews yet"; return; }
+    const average = publishedReviews.reduce((sum, review) => sum + Number(review.rating || 0), 0) / total;
+    summary.textContent = `${total} ${total === 1 ? "published review" : "published reviews"} · ${average.toFixed(1)} / 5 average`;
+  };
+
   const request = async (method, payload) => {
     const response = await fetch(endpoint, {
       method,
@@ -76,6 +85,7 @@
   fetch(endpoint,{headers:{Accept:"application/json",apikey:apiKey}})
     .then(response=>{if(!response.ok) throw new Error("Reviews unavailable"); return response.json();})
     .then(({reviews=[]})=>{
+      publishedReviews = [...reviews];
       if(!reviews.length){
         wall.replaceChildren();
         const empty=make("div","review-wall-empty");
@@ -85,9 +95,7 @@
         if(summary) summary.textContent="No published reviews yet";
         return;
       }
-      const total=reviews.length;
-      const average=reviews.reduce((sum,review)=>sum+Number(review.rating||0),0)/total;
-      if(summary) summary.textContent=`${total} ${total===1?"published review":"published reviews"} · ${average.toFixed(1)} / 5 average`;
+      updateSummary();
       const tokens=getTokens();
       const cards=reviews.map(review=>{
         const card=make("article","floating-review-card");
@@ -115,9 +123,9 @@
           const remove=make("button","review-manage-button is-danger","Delete"); remove.type="button";
           edit.addEventListener("click",()=>renderEditor(card,review,token,actions));
           remove.addEventListener("click",async()=>{
-            if(!window.confirm("Delete your review? This cannot be undone.")) return;
+            if(!window.confirm("Remove your review from the published reviews?")) return;
             remove.disabled=true; remove.textContent="Deleting…";
-            try { await request("DELETE",{id:review.id,managementToken:token}); delete tokens[review.id]; saveTokens(tokens); card.remove(); }
+            try { await request("DELETE",{id:review.id,managementToken:token}); delete tokens[review.id]; saveTokens(tokens); publishedReviews = publishedReviews.filter(item => item.id !== review.id); card.remove(); updateSummary(); }
             catch(error){window.alert(error.message);remove.disabled=false;remove.textContent="Delete";}
           });
           actions.append(edit,remove); card.append(actions);
