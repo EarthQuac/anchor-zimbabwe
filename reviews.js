@@ -7,6 +7,26 @@ const text = document.getElementById("review-text");
 const count = document.getElementById("review-count");
 const submit = document.getElementById("review-submit");
 
+// Rotate through familiar business website examples without changing the entered value.
+const businessWebsiteInput = document.getElementById("review-business-website");
+if (businessWebsiteInput) {
+  const websiteExamples = [
+    "yourbusiness.com",
+    "yourbusiness.co.zw",
+    "yourbusiness.web.app",
+    "yourbusiness.org",
+    "yourbusiness.net",
+    "yourbusiness.co",
+    "yourbusiness.org.zw"
+  ];
+  let websiteExampleIndex = 0;
+  window.setInterval(() => {
+    if (document.activeElement === businessWebsiteInput || businessWebsiteInput.value.trim()) return;
+    websiteExampleIndex = (websiteExampleIndex + 1) % websiteExamples.length;
+    businessWebsiteInput.placeholder = websiteExamples[websiteExampleIndex];
+  }, 2400);
+}
+
 const ratingInputs = document.querySelectorAll('.rating-options input[name="rating"]');
 function updateRatingStars() {
   const selectedRating = Number(document.querySelector('.rating-options input[name="rating"]:checked')?.value || 0);
