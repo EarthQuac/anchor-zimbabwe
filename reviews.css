@@ -48,3 +48,51 @@
 @media(max-width:900px){.review-wall{column-count:2}.reviews-layout{grid-template-columns:1fr}.reviews-side-note{position:static}}
 @media(max-width:600px){.reviews-hero{padding:58px 22px 42px}.reviews-hero h1{font-size:clamp(2.55rem,12vw,3.8rem)}.review-wall-section{padding:0 22px 58px}.review-wall{column-count:1}.review-wall-heading{align-items:start;flex-direction:column;gap:8px}.floating-review-card{margin-bottom:14px;padding:19px}.review-moderation-note{text-align:left}.reviews-layout{padding:0 22px 65px}.reviews-side-note{padding:25px}.reviews-back{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.floating-review-card{animation:none;transition:none}}
+
+
+/* Private review management */
+.review-manage-actions,
+.review-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.review-manage-button {
+  border: 1px solid #d8e0eb;
+  border-radius: 9px;
+  padding: 9px 14px;
+  background: #fff;
+  color: #18345c;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.review-manage-button:hover { background: #f2f6fb; }
+.review-manage-button:disabled { opacity: .55; cursor: wait; }
+.review-manage-button.is-secondary { color: #526174; }
+.review-manage-button.is-danger { color: #a33434; border-color: #efd5d5; }
+.floating-review-edited {
+  margin: 12px 0 0;
+  color: #718096;
+  font-size: .78rem;
+}
+.review-inline-editor {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.review-inline-editor input,
+.review-inline-editor select,
+.review-inline-editor textarea {
+  width: 100%;
+  border: 1px solid #d8e0eb;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: #172b4d;
+  background: #fff;
+  font: inherit;
+}
+.review-inline-editor textarea { min-height: 120px; resize: vertical; }
+.review-inline-status { margin: 0; color: #526174; font-size: .86rem; }
