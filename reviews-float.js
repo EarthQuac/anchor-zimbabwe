@@ -27,7 +27,7 @@
   const apiKey = "sb_publishable_ZfNUy_TJwGbnQXdVdBQA7w_LS2cGROa";
 
   const excerpt = value => {
-    const clean = String(value || "").replace(/\\s+/g, " ").trim();
+    const clean = String(value || "").replace(/\s+/g, " ").trim();
     if (clean.length <= 88) return clean;
     const short = clean.slice(0, 88);
     const boundary = Math.max(short.lastIndexOf(". "), short.lastIndexOf("! "), short.lastIndexOf("? "), short.lastIndexOf(" "));
@@ -43,8 +43,8 @@
       const items = reviews
         .filter(review => review.display_name && review.review_text)
         .map(review => ({
-          title: mobileView.matches ? "“" + excerpt(review.review_text) + "”" : review.display_name,
-          subtitle: mobileView.matches ? "" : "“" + excerpt(review.review_text) + "”",
+          title: review.display_name,
+          subtitle: "“" + excerpt(review.review_text) + "”",
           label: "Read client review"
         }));
 
